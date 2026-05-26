@@ -1,0 +1,32 @@
+Dawson Brown - eCampus Information Site Redesign Team
+May 26, 2026
+
+
+Introduction
+	
+	This is my rendition of a site design for one of our options to be used in rebuilding the eCampus information site.
+	Here I've designed specifically the home page, this isn't meant to be the full content of the site.
+	On the homepage I show off some features and ideals I think we should carry into the final product, which I will also overview in this document.
+
+Uniform
+
+	A core ideal with my design philosophy here was to make it match the NSCC vibe, matching my colours and rough content layout with specific inspiration from the official NSCC homepage.
+	This makes it easier for users, as they know right away when they browse our website that it's official NSCC content, removing any confusion users may have.
+	That's why I title this portion "Uniform", with this general design philosophy the site is now in it's NSCC uniform; unmistakeable from other NSCC content.
+
+Modernity
+
+	Something I tried to do with this design was take the NSCC design and add features that I felt are common in industry standard modern websites.
+	This includes things like a search bar, this way users can type keywords and search through the eCampus information without having to comb through it themselves.
+
+	The hero carousel is another modern feature, which is already included in the official NSCC homepage but nothing like that was present on the current eCampus information site,
+	a key advantage of working with dedicated programmers like us is these little JavaScript techniques we can use to make the site feel more alive and interactable.
+
+	Some other modern features that I added were clickable buttons that move around when highlighted, with some animations that serve as a friendly reminder that the buttons will direct them to the content.
+	This I find just helps with making the site more navigatable, things like this make it so that anyone no matter their tech skills can easily navigate the site with zero confusion.
+
+Accessibility
+	
+	This I believe comes as an extension from modernity, the features I add in like animated buttons that are quick links to content, search bar, hero carousel; these all make it so there's less clicks to get you directly to content.
+	eCampus isn't limited to just technology students, there's all kinds of different people who need the information. This means we want the site as easy to read, and as accessible as possible.
+	Redesigning the website to have a modern layout with new techniques not previously on the eCampus information site makes the site much easier to navigate for the average person.

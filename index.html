@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCampus Information Site</title>
+    <style>
+
+
+        /* CSS Variables for easy color management */
+        :root {
+            --primary-blue: #1c4b82;
+            --secondary-blue: #2c6eb5;
+            --bg-color: #f8f9fa;
+            --text-main: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --accent-yellow: #c4d600;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Dark mode variables */
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-main: #f0f0f0;
+            --text-light: #cccccc;
+            --white: #1e1e1e;
+            --card-shadow: 0 4px 6px rgba(255,255,255,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Locks the logo image and text side-by-side */
+        .brand-container {
+            display: flex;
+            align-items: center; /* Vertically centers the text alongside the image */
+            gap: 15px; /* Adjust this to change the space between the image and text */
+        }
+
+        /* Lays out the entire header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Pushes the brand-container left and nav right */
+            padding: 15px 30px; /* Gives the header some breathing room */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-image {
+            height: 40px;
+            width: 144px;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        nav a.active {
+            background-color: rgba(255,255,255,0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        #theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* --- General Layout --- */
+        section {
+            padding: 4rem 10%;
+        }
+
+        h2.section-title {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+        }
+        
+        body.dark-mode h2.section-title {
+            color: var(--secondary-blue);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-blue);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-yellow);
+            color: var(--primary-blue);
+        }
+
+        .btn-accent:hover {
+            background-color: #aebd00;
+        }
+
+        /* --- Hero Carousel --- */
+
+        /* The Main Window */
+        .hero-carousel {
+            position: relative;
+            width: 75%;
+            overflow: hidden; /* This acts like a window frame, hiding everything outside it */
+            padding: 0;
+            background-color: var(--white);
+            margin: 0 auto;
+            margin-top: 20px;
+        }
+
+        /* The Moving Track */
+        .carousel-track {
+            display: flex;
+            flex-wrap: nowrap; /* Forces all slides to stay on one long horizontal line */
+            width: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* The Individual Slides */
+        .slide {
+            flex: 0 0 100%; /* Shorthand for: don't grow, don't shrink, be exactly 100% width */
+            width: 75%;
+            min-width: 75%;
+            position: relative;
+            background-color: #e2e8f0; /* Adds a gray background just in case an image breaks again! */
+        }
+
+        /* The Images Inside */
+        .slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block; /* Removes weird spacing under images */
+        }
+
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(28, 75, 130, 0.6); /* Deep blue with 90% opacity */
+            color: white;
+            padding: 1.5rem 5% 2.5rem 5%; /* Extra bottom padding for dots */
+        }
+
+        .overlay-content {
+            max-width: 90%; /* Leaves room for the dots on the right */
+        }
+
+        .slide-overlay h2 {
+            margin-bottom: 0.5rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .slide-overlay p {
+            font-size: 1rem;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        .slide-overlay a {
+            color: white;
+            text-decoration: underline;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .slide-overlay a:hover {
+            color: var(--accent-yellow);
+        }
+
+        /* Carousel Indicators (Dots) */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 2%;
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 13px;
+            height: 13px;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-left: 6px;
+        }
+
+        .dot:hover {
+            background-color: #b0b0b0;
+        }
+
+        .dot.active {
+            background-color: var(--accent-yellow); /* Uses your existing yellow variable */
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slide img {
+                height: 400px;
+            }
+            .slide-overlay h2 {
+                font-size: 1.3rem;
+            }
+            .slide-overlay p {
+                font-size: 0.9rem;
+            }
+            .carousel-indicators {
+                bottom: 1rem;
+            }
+            .slide-overlay {
+                padding-bottom: 3rem; /* Make sure text doesn't overlap dots on mobile */
+            }
+            .overlay-content {
+                max-width: 100%;
+            }
+        }
+
+        /* --- Card Grids (Quick Info, Why Choose) --- */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+            height: 230px;
+            position: relative;
+        }
+
+        /* Styling and positioning for the click badge */
+        .click-badge {
+            position: absolute;
+            top: -15px;      /* Pulls it slightly above the top edge */
+            right: -15px;    /* Pulls it slightly outside the right edge */
+            background-color: var(--accent-yellow); /* Uses your existing yellow */
+            color: var(--primary-blue);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            z-index: 10;     /* Ensures it sits on top of everything else */
+            
+            /* Adds a subtle bounce animation */
+            animation: bounce 2s infinite; 
+        }
+
+        /* The animation keyframes */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-6px);
+            }
+            60% {
+                transform: translateY(-3px);
+            }
+        }
+
+        .card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        body.dark-mode .card h3 {
+            color: var(--secondary-blue);
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Remove default link styling from the wrapper */
+        .card-link {
+            text-decoration: none; /* Removes the underline */
+            color: inherit; /* Keeps the text color the same as it was */
+            display: block; /* Ensures the link takes up the right amount of space */
+            transition: transform 0.2s ease, box-shadow 0.2s ease; /* Smooth animation for hover */
+            border-radius: 8px; /* Matches card border radius to prevent clipping on hover shadows */
+        }
+
+        /* Add a hover effect to make it feel interactive */
+        .card-link:hover {
+            transform: translateY(-5px); /* Moves the card up slightly */
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); /* Adds a larger shadow underneath */
+        }
+
+        /* Ensure the h3 doesn't get an underline on hover */
+        .card-link:hover h3 {
+            color: var(--secondary-blue);
+        }
+
+        /* --- Next Steps Section --- */
+        .step-card {
+            text-align: center;
+        }
+
+        .step-number {
+            background-color: var(--primary-blue);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem auto;
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Call to Action Section --- */
+        .cta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding-bottom: 6rem;
+        }
+
+        .cta-box {
+            background-color: var(--white);
+            padding: 3rem;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .cta-box h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        body.dark-mode .cta-box h3 {
+            color: var(--secondary-blue);
+        }
+
+        .cta-box p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-left p {
+            margin-bottom: 0.3rem;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .social-icons {
+            margin-top: 0.5rem;
+        }
+
+        .social-icons span {
+            display: inline-block;
+            margin-left: 10px;
+            background: white;
+            color: var(--primary-blue);
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cta {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                display: none; 
+            }
+        }
+
+        /* --- Search Bar --- */
+        .search-container {
+            display: flex;
+            align-items: center;
+            margin-left: 0.5rem; /* Adds a little breathing room from the links */
+        }
+
+        .search-input {
+            padding: 0.4rem 1rem;
+            border-radius: 20px; /* Gives it nice rounded pill shape ends */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+            width: 150px;
+            outline: none;
+            transition: all 0.3s ease; /* Smooth transition for the focus effect */
+        }
+
+        /* Styles the placeholder text so it isn't completely solid white */
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* The hover/focus effect */
+        .search-input:focus, .search-input:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.8);
+            width: 200px; /* Expands smoothly when clicked or hovered */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+
+        <div class="brand-container">
+            <img class="logo-image" src="https://www.nscc.ca/img/designelements/header/nscc-logo-name.png" alt="NSCC Logo">
+            <div class="logo">eCampus Information Site</div>
+        </div>
+
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#">Get Started</a>
+            <a href="#">Apply</a>
+            <a href="#">Contact Us</a>
+
+            <div class="search-container">
+                <input type="text" placeholder="Search..." class="search-input" aria-label="Search">
+            </div>
+
+            <!-- <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button> -->
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-carousel">
+            <div class="carousel-track">
+                
+                <div class="slide">
+                    <img src="https://www.nscc.ca/img/fbgraph/fb-og-mikmaq-history-month-2023.jpg" alt="Mikmaq History Month October 2023">
+                    <div class="slide-overlay">
+                        <div class="overlay-content">
+                            <h2>Land Acknowledgement</h2>
+                            <p>NSCC is located in Mi’kma’ki, the unceded territory and traditional homeland of the Mi’kmaq Nation. <a href="#">Learn More</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="https://i.ytimg.com/vi/sEA6XDhplQk/maxresdefault.jpg" alt="Drone over a field">
+                    <div class="slide-overlay">
+                        <div class="overlay-content">
+                            <h2>Learn About eCampus</h2>
+                            <p>eCampus is NSCC's virtual campus. Learn more by watching<a href="#">'This is eCampus'</a>, or by taking the<a>Virtual Tour</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Computer desk">
+                    <div class="slide-overlay">
+                        <div class="overlay-content">
+                            <h2>Build Your Future Portfolio</h2>
+                            <p>Create real-world projects that can show your learning and support your future career goals. <a href="#">View Portfolio Requirements</a></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="carousel-indicators">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </section>
+
+        <section class="quick-info">
+            <h2 class="section-title">Quick Information</h2>
+            <div class="grid-4">
+                <div class="card">
+                    <h3>Fully Online</h3>
+                    <p>Attend your classes online and study from home</p>
+                </div>
+                <div class="card">
+                    <h3>Live Classes</h3>
+                    <p>Join live virtual classes from Monday to Friday</p>
+                </div>
+                <div class="card">
+                    <h3>Cohort Learning</h3>
+                    <p>Learn with the same group of students during the program</p>
+                </div>
+                <div class="card">
+                    <h3>Stay Connected</h3>
+                    <p>Connect with your peers by attending our eMeetups</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-choose">
+            <h2 class="section-title">Quick Links</h2>
+            <div class="grid-3">
+                
+                <a href="about.html" class="card-link">
+                    <div class="card">
+                        <h3>About</h3>
+                        <p>Learn about the eCampus, the NSCC team involved, how to contact us, and other general campus information</p>
+                    </div>
+                </a>
+
+                <a href="finance.html" class="card-link">
+                    <div class="card">
+                        <h3>Finance & Money Matters</h3>
+                        <p>Your place for information regarding tuition payments, purchasing textbooks, and purchasing tech required for online schooling</p>
+                    </div>
+                </a>
+
+                <a href="academics.html" class="card-link">
+                    <div class="card">
+                        <h3>Academics</h3>
+                        <p>Learn about specific program information, which portions of NSCC offer what programs, graduation information, etc.</p>
+                    </div>
+                </a>
+
+                <a href="services.html" class="card-link">
+                    <div class="card">
+                        <div class="click-badge">👆 Click me!</div>
+                        
+                        <h3>Student Services</h3>
+                        <p>Learn what supports are available to you as a student, how to connect with NSCC advisors for help, scheduled events, library access and everything else you'd expect going to an in person campus.</p>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="next-steps">
+            <h2 class="section-title">Your Next Steps</h2>
+            <div class="grid-4">
+                <div class="card step-card">
+                    <div class="step-number">1</div>
+                    <h3>Explore</h3>
+                    <p>Learn about the campus, the programs, and what you will study</p>
+                </div>
+                <div class="card step-card">
+                    <div class="step-number">2</div>
+                    <h3>Prepare</h3>
+                    <p>Check your computer, internet, and learning tools</p>
+                </div>
+                <div class="card step-card">
+                    <div class="step-number">3</div>
+                    <h3>Get Started</h3>
+                    <p>Review important information for new students</p>
+                </div>
+                <div class="card step-card">
+                    <div class="step-number">4</div>
+                    <h3>Apply</h3>
+                    <p>Take the next step toward your learning journey</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="cta-box">
+                <h3>Ready to Begin</h3>
+                <p>Visit the Get Started page to review the first steps, technology needs, and helpful resources</p>
+                <a href="#" class="btn">Go to Get Started</a>
+            </div>
+            <div class="cta-box">
+                <h3>Become a student</h3>
+                <p>Join our community and start your future today.</p>
+                <a href="#" class="btn btn-accent" style="width: 100%; max-width: 200px;">Apply</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-left">
+            <p><strong>eCampus Information Site Rebuild Proposal</strong></p>
+            <p>This is a design proposal that is subject to change, consider content as placeholder.</p>
+            <p>Dawson Brown</p>
+        </div>
+        <div class="footer-right">
+            <p>Follow NSCC on</p>
+            <div class="social-icons">
+                <span>f</span>
+                <span>in</span>
+                <span>yt</span>
+                <span>tk</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple dark mode toggle functionality
+        // const themeToggle = document.getElementById('theme-toggle');
+        // const body = document.body;
+
+        // themeToggle.addEventListener('click', () => {
+        //     body.classList.toggle('dark-mode');
+        //     if(body.classList.contains('dark-mode')) {
+        //         themeToggle.textContent = '☀️';
+        //     } else {
+        //         themeToggle.textContent = '🌙';
+        //     }
+        // });
+
+        // Carousel functionality
+        const track = document.querySelector('.carousel-track');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        const slideCount = dots.length;
+        let autoPlayInterval;
+
+        // Function to update the slide position and dots
+        function goToSlide(index) {
+            currentSlide = index;
+            // Move the track to the left by 100% per slide
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update active class on dots
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentSlide].classList.add('active');
+        }
+
+        // Function to advance to the next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slideCount;
+            goToSlide(currentSlide);
+        }
+
+        // Start automatic scrolling (every 6 seconds)
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(nextSlide, 6000);
+        }
+
+        // Pause automatic scrolling if the user clicks a dot
+        function resetAutoPlay() {
+            clearInterval(autoPlayInterval);
+            startAutoPlay();
+        }
+
+        // Add click events to all dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+                resetAutoPlay(); // Restart timer from 0 when clicked
+            });
+        });
+
+        // Initialize the autoplay
+        startAutoPlay();
+    </script>
+</body>
+</html>
